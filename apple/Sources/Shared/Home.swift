@@ -40,8 +40,10 @@ struct Config: Decodable {
     struct Chip: Decodable { var name, entity: String }
     struct Event: Decodable { var when, title: String }
     var name, room, temperature, humidity, home, weather, dashboard: String
+    struct Panel: Decodable { var size, position: String?; var margin, x, y: Double? }
     var chips: [Chip]
     var events: [Event]
+    var panel: Panel?                     // where the Mac panel starts
     var pins: [String: String]            // pin -> entity
     var positions: [String: [Double]]     // pin -> left, top (0...1), written by make.py from pins.json
     var aspect: Double

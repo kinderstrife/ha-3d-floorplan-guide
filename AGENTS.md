@@ -10,7 +10,8 @@ positions, and a script turns those into a Home Assistant dashboard. See [README
 - `example/config.json`: dummy entities, names and preview readings
 - `example/dashboard.py`: preview by default, `--deploy` to Home Assistant
 - `example/apple.json`, `apple/`: optional iPhone/Mac app; `make.py` assembles an Xcode project in `out/apple/`
-- `docs/`: lessons and the privacy checklist
+- `apple/upcoming.yaml`: optional automation for the upcoming events rows
+- `docs/`: lessons, panel placement, private calendar setup and the privacy checklist
 - `my-home/`, `out/`, `backups/`: gitignored; someone's real home may live here
 
 ## Privacy: hard rules
@@ -19,6 +20,7 @@ positions, and a script turns those into a Home Assistant dashboard. See [README
   hostname, IP, token or entity ID, and don't disguise a real home as an example.
 - Don't copy anything from `my-home/`, `out/` or `backups/` into tracked files, issues or commit messages.
 - Read tokens from the environment only. Never print, log or store them.
+- Treat calendar links as passwords, and don't read out or save event titles.
 - Keep PNG metadata off (`use_stamp*` in `render.py`). Regenerated `images/` come from the dummy example only.
 
 ## Home Assistant: ask first
@@ -43,6 +45,12 @@ positions, and a script turns those into a Home Assistant dashboard. See [README
 - Keep signing teams, real bundle IDs, hosts and wallpapers out of tracked files. The icon adapts the Home Assistant logo; keep
   the credit in `apple/ICON.md`.
 - Don't sign, install or register anything with Apple unless the person asks.
+
+## Calendars
+
+- Follow `docs/calendars.md`. Let the person paste links and app-specific passwords into Home Assistant themselves.
+- Don't make a calendar public, or add or remove one, unless the person asks.
+- Test with a public holiday calendar and temporary helpers, then remove only what you created.
 
 ## Check before committing
 

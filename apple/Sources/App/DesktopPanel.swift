@@ -3,11 +3,24 @@ import AppKit
 import ServiceManagement
 import SwiftUI
 
+/// Where the panel can snap to. The raw values are also the names used for "position" in the config.
+enum Spot: String, CaseIterable {
+    case topLeft = "top-left", top, topRight = "top-right", left, center, right, bottomLeft = "bottom-left", bottom, bottomRight = "bottom-right"
+    var title: String { rawValue.replacingOccurrences(of: "-", with: " ").capitalized }
+    /// Bottom-left origin inside the area left over by the menu bar and Dock.
+    func origin(_ s: NSSize, in v: NSRect, margin m: CGFloat) -> NSPoint {
+        let n = rawValue
+        let x = n.contains("left") ? v.minX + m : n.contains("right") ? v.maxX - s.width - m : v.midX - s.width / 2
+        let y = n.hasPrefix("top") ? v.maxY - s.height - m : n.hasPrefix("bottom") ? v.minY + m : v.midY - s.height / 2
+        return NSPoint(x: x.rounded(), y: y.rounded())
+    }
+}
+
 /// Transparent panel on the desktop, behind every window. Clicks pass straight through unless you're moving it.
 @MainActor final class PanelModel: ObservableObject {
     @Published var snap = Snapshot(error: "Loading…")
     @Published var moving = false
-    @Published var medium = UserDefaults.standard.bool(forKey: "panelMedium")
+    @Published var medium = UserDefaults.standard.object(forKey: "panelMedium") as? Bool ?? (Config.shared.panel?.size == "medium")
     var frame: NSSize { medium ? NSSize(width: 345, height: 163) : NSSize(width: 345, height: 372) }
 }
 
@@ -22,7 +35,7 @@ struct PanelView: View {
 
 @MainActor final class PanelController: NSObject, NSApplicationDelegate, ObservableObject {
     let model = PanelModel()
-    private var window: NSPanel?
+    private(set) var window: NSPanel?
     private var timer: Timer?
     @Published var loginOn = SMAppService.mainApp.status == .enabled
     @Published var loginNote = ""
@@ -33,7 +46,7 @@ struct PanelView: View {
         w.collectionBehavior = [.canJoinAllSpaces, .stationary, .ignoresCycle, .fullScreenNone]
         w.contentView = NSHostingView(rootView: PanelView(model: model))
         window = w
-        if !w.setFrameUsingName("FloorplanPanel"), let v = NSScreen.main?.visibleFrame { w.setFrameOrigin(NSPoint(x: v.maxX - 385, y: v.midY - 186)) }
+        if !w.setFrameUsingName("FloorplanPanel") { placeDefault() }
         w.setFrameAutosaveName("FloorplanPanel")
         // one-off placement: open Floorplan.app --args -panelTopLeft "x,y" (points from the main screen's top left)
         if let t = UserDefaults.standard.string(forKey: "panelTopLeft")?.split(separator: ",").compactMap({ Double($0) }), t.count == 2, let f = NSScreen.screens.first?.frame {
@@ -72,9 +85,29 @@ struct PanelView: View {
         w.saveFrame(usingName: "FloorplanPanel")
     }
     private func keepOnScreen() {
-        guard let w = window, let v = NSScreen.main?.visibleFrame, !NSScreen.screens.contains(where: { $0.visibleFrame.intersects(w.frame) }) else { return }
-        w.setFrameOrigin(NSPoint(x: v.maxX - 385, y: v.midY - 186))
+        guard let w = window, !NSScreen.screens.contains(where: { $0.visibleFrame.intersects(w.frame) }) else { return }
+        place(Spot(rawValue: Config.shared.panel?.position ?? "") ?? .right, on: NSScreen.screens.first)
     }
+    /// Snap to a corner, edge or the middle of a display (the one the panel is on, unless given).
+    func place(_ spot: Spot, on screen: NSScreen? = nil) {
+        guard let w = window, let v = (screen ?? w.screen ?? NSScreen.screens.first)?.visibleFrame else { return }
+        w.setFrameOrigin(spot.origin(w.frame.size, in: v, margin: CGFloat(Config.shared.panel?.margin ?? 24)))
+        w.saveFrame(usingName: "FloorplanPanel")
+    }
+    /// The config's x, y (points from the main display's top left), else its position, else the right-hand side.
+    func placeDefault() {
+        guard let w = window, let f = NSScreen.screens.first else { return }
+        guard let x = Config.shared.panel?.x, let y = Config.shared.panel?.y else { return place(Spot(rawValue: Config.shared.panel?.position ?? "") ?? .right, on: f) }
+        w.setFrameTopLeftPoint(NSPoint(x: f.frame.minX + x, y: f.frame.maxY - y))
+        keepOnScreen()
+        w.saveFrame(usingName: "FloorplanPanel")
+    }
+    /// Ready to paste into the config's "panel".
+    var positionText: String {
+        guard let w = window, let f = NSScreen.screens.first?.frame else { return "" }
+        return "\"x\": \(Int(w.frame.minX - f.minX)), \"y\": \(Int(f.maxY - w.frame.maxY))"
+    }
+    func copyPosition() { NSPasteboard.general.clearContents(); NSPasteboard.general.setString(positionText, forType: .string) }
     func setLogin(_ on: Bool) {
         do { if on { try SMAppService.mainApp.register() } else { try SMAppService.mainApp.unregister() }; loginNote = "" } catch { loginNote = "Couldn't change Open at Login" }
         loginOn = SMAppService.mainApp.status == .enabled
@@ -96,6 +129,16 @@ struct PanelMenu: View {
         Button("Open floorplan") { panel.openFloorplan() }
         Button("Refresh now") { panel.refresh() }
         Button(model.moving ? "Done moving" : "Move panel…") { panel.setMoving(!model.moving) }
+        Menu("Position") {
+            ForEach(Spot.allCases, id: \.self) { s in Button(s.title) { panel.place(s) } }
+            if NSScreen.screens.count > 1 {
+                Divider()
+                ForEach(NSScreen.screens, id: \.self) { d in Menu(d.localizedName) { ForEach(Spot.allCases, id: \.self) { s in Button(s.title) { panel.place(s, on: d) } } } }
+            }
+            Divider()
+            Button("Reset to default") { panel.placeDefault() }
+            Button("Copy position") { panel.copyPosition() }
+        }
         Picker("Size", selection: Binding(get: { model.medium }, set: { panel.setMedium($0) })) { Text("Medium").tag(true); Text("Large").tag(false) }.pickerStyle(.inline)
         Divider()
         Toggle("Open at login", isOn: Binding(get: { panel.loginOn }, set: { panel.setLogin($0) }))

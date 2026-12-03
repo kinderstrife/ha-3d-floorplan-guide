@@ -22,6 +22,14 @@ shutil.copytree(HERE / "Sources", H, dirs_exist_ok=True); shutil.copytree(HERE /
 png = (R / "home.png").read_bytes(); w, h = struct.unpack(">II", png[16:24]); (H / "Shared/house.png").write_bytes(png)
 if a.wall: shutil.copy(a.wall, H / "Shared/wall_medium.png")
 out = {k: c[k] for k in ("name", "room", "temperature", "humidity", "home", "weather", "dashboard", "chips", "events", "pins")}
+if "panel" in c:
+    q = c["panel"]; SPOTS = [v + h for v in ("top", "", "bottom") for h in ("-left", "", "-right")]
+    SPOTS = [s.lstrip("-") or "center" for s in SPOTS]
+    num = lambda v: isinstance(v, (int, float)) and not isinstance(v, bool)
+    if q.get("size", "large") not in ("medium", "large"): sys.exit("panel size: medium or large")
+    if q.get("position", "right") not in SPOTS: sys.exit(f"panel position: one of {', '.join(SPOTS)}")
+    if ("x" in q) != ("y" in q) or not all(num(q[k]) for k in ("x", "y", "margin") if k in q): sys.exit("panel: give both x and y, as numbers; margin is a number too")
+    out["panel"] = {k: q[k] for k in ("size", "position", "margin", "x", "y") if k in q}
 out["positions"] = {k: [pins[k]["left"] / 100, pins[k]["top"] / 100] for k in c["pins"]}; out["aspect"] = w / h
 (H / "Shared/config.json").write_text(json.dumps(out, indent=1))
 G = f"$(AppIdentifierPrefix){bid}"

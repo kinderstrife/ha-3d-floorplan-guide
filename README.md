@@ -91,11 +91,13 @@ edits**; the backup has them.
 ## More
 
 - [Lessons learned](docs/lessons.md): the things that went wrong, and the Home Assistant quirks
+- [Place the Mac panel](docs/panel.md): snap, drag or set an exact spot
+- [Calendars, privately](docs/calendars.md): Google and iCloud without publishing them
 - [Privacy checklist](docs/privacy.md): read before you share your own version
 
 ## What was tested
 
-For the iPhone and Mac app, see [its own notes](apple/README.md#tested).
+For the iPhone and Mac app, see [its own notes](apple/README.md#tested); for calendars, [theirs](docs/calendars.md#tested).
 
 The example was rendered and previewed on macOS. The deploy script ran against a **simulated** Home Assistant
 (create, refuse, replace, wrong token, missing entity). The layout it is based on runs on a real one, but this

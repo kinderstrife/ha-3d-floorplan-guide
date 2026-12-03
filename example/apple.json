@@ -15,5 +15,6 @@
     {"when": "input_text.upcoming_2_when", "title": "input_text.upcoming_2_title"},
     {"when": "input_text.upcoming_3_when", "title": "input_text.upcoming_3_title"}
   ],
+  "panel": {"size": "large", "position": "top-left", "margin": 24},
   "pins": {"TV": "media_player.living_room_tv", "VACUUM": "vacuum.dusty", "STUDY_LIGHT": "light.study", "BEDROOM_SENSOR": "sensor.bedroom_temperature"}
 }

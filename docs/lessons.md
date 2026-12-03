@@ -56,3 +56,9 @@ On a Raspberry Pi with 1 GB of memory or less:
   compilation, not token storage.
 - **First launch on an iPhone fails** until the certificate is trusted on the phone. That isn't a broken build.
 - **Widgets refresh when the system decides.** Show the time of the last reading when it's stale.
+
+## Calendars
+
+- **Remote calendars refresh only every 24 hours**, so add your own hourly `homeassistant.update_entity`.
+- **A refresh isn't always a state change.** An unchanged calendar keeps its `last_updated`; look at `last_reported`.
+- **iCloud has no secret read-only link.** It's a public link or CalDAV; see [calendars](calendars.md).

@@ -7,8 +7,8 @@ The same render, on your Home Screen and desktop. **Read-only**: it only fetches
 > Everything pictured is fictional, drawn with the real view code over a plain gradient.
 
 - **iPhone and Mac widgets:** small, medium, large. In the system's Clear or Tinted style, Apple supplies the glass.
-- **Mac desktop panel:** truly see-through, behind your windows, works with changing wallpapers. A menu-bar icon switches
-  medium/large, moves it, and turns on Open at Login.
+- **Mac desktop panel:** truly see-through, behind your windows, works with changing wallpapers. Put it
+  [anywhere on your desktop](../docs/panel.md) from its menu-bar icon, which also sets the size and Open at Login.
 - **One clear iPhone widget** (optional): iOS has no per-widget Clear style, so `make_wall.py` draws the wallpaper behind
   the medium widget. It only lines up in that exact spot, and not while swiping.
 
@@ -30,7 +30,7 @@ Then, in the app's Settings (Mac: menu-bar icon), enter your Home Assistant addr
 
 - **Free Apple accounts:** apps expire after 7 days and need rebuilding. iPhones also need Developer Mode, and your certificate
   trusted under Settings > General > VPN & Device Management.
-- **Events** are optional: see [upcoming.yaml](upcoming.yaml), or set `"events": []`.
+- **Events** are optional: connect a calendar [privately](../docs/calendars.md), add [upcoming.yaml](upcoming.yaml), or set `"events": []`.
 
 ## Privacy and safety
 
@@ -45,7 +45,9 @@ Then, in the app's Settings (Mac: menu-bar icon), enter your Home Assistant addr
 ## Tested
 
 Both platforms build (unsigned, Xcode 27.2) from this example. The app it's based on runs on a real Mac and iPhone; **this generic
-version hasn't been run on a device**, and `upcoming.yaml` is adapted from a working automation but hasn't been imported as is.
+version hasn't been run on a device**, though `upcoming.yaml` has been run on a real Home Assistant
+with test entity names. The panel's placement code was run on a Mac
+with one display: all nine positions at both sizes, exact spots, restart and reset. Calendar tests are listed [here](../docs/calendars.md#tested).
 
 ## Icon
 
