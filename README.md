@@ -103,4 +103,5 @@ exact example has not been deployed there.
 
 ## License
 
-MIT. Icons are Material Design Icons, loaded at runtime and not included here.
+MIT, except the app icon (CC BY-NC-SA 4.0, see [apple/ICON.md](apple/ICON.md)). Dashboard icons are Material Design Icons,
+loaded at runtime and not included here. Unofficial; not affiliated with or endorsed by Home Assistant.

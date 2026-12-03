@@ -46,3 +46,7 @@ Then, in the app's Settings (Mac: menu-bar icon), enter your Home Assistant addr
 
 Both platforms build (unsigned, Xcode 27.2) from this example. The app it's based on runs on a real Mac and iPhone; **this generic
 version hasn't been run on a device**, and `upcoming.yaml` is adapted from a working automation but hasn't been imported as is.
+
+## Icon
+
+A play on the Home Assistant logo, used under its own licence: see [ICON.md](ICON.md).

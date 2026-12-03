@@ -40,7 +40,8 @@ positions, and a script turns those into a Home Assistant dashboard. See [README
 ## Apple app
 
 - It stays read-only and has no analytics or third-party code. Tokens go in the Keychain, never in source, arguments or logs.
-- Keep signing teams, real bundle IDs, hosts and wallpapers out of tracked files. Don't use the Home Assistant logo in the icon.
+- Keep signing teams, real bundle IDs, hosts and wallpapers out of tracked files. The icon adapts the Home Assistant logo; keep
+  the credit in `apple/ICON.md`.
 - Don't sign, install or register anything with Apple unless the person asks.
 
 ## Check before committing
