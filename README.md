@@ -82,12 +82,20 @@ The script:
 Delete it under Settings > Dashboards. **If you also edit it in Home Assistant, `--replace` overwrites those
 edits**; the backup has them.
 
+## iPhone and Mac
+
+![Example widget and panel with a made-up flat](images/apple.png)
+
+**Home Status** (optional) turns the same render into widgets and a see-through Mac desktop panel. See [apple/](apple/README.md).
+
 ## More
 
 - [Lessons learned](docs/lessons.md): the things that went wrong, and the Home Assistant quirks
 - [Privacy checklist](docs/privacy.md): read before you share your own version
 
 ## What was tested
+
+For the iPhone and Mac app, see [its own notes](apple/README.md#tested).
 
 The example was rendered and previewed on macOS. The deploy script ran against a **simulated** Home Assistant
 (create, refuse, replace, wrong token, missing entity). The layout it is based on runs on a real one, but this

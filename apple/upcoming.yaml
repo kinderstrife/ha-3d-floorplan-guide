@@ -1,0 +1,52 @@
+# Optional: fills the "upcoming events" rows. Create text helpers input_text.upcoming_1_when, upcoming_1_title ... upcoming_3_title
+# (Settings > Devices & services > Helpers), then paste this as a new automation in YAML mode. calendar.family is an example.
+alias: Fill upcoming events
+mode: restart
+triggers:
+  - trigger: time_pattern
+    minutes: "8"
+  - trigger: time
+    at: "00:00:05"
+  - trigger: homeassistant
+    event: start
+  - trigger: calendar
+    event: end
+    entity_id: calendar.family
+conditions: []
+actions:
+  - delay: "{{ 60 if trigger.platform == 'homeassistant' else 2 }}"
+  - action: calendar.get_events
+    target:
+      entity_id: [calendar.family]
+    data:
+      start_date_time: "{{ now().isoformat() }}"
+      duration:
+        days: 60
+    response_variable: r
+  - variables:
+      up: >-
+        {%- set ns = namespace(ev=[], out=[]) -%}
+        {%- for c in r.values() -%}{%- for e in c.events -%}
+        {%- set allday = 'T' not in e.start -%}
+        {%- set s = as_local(as_datetime(e.start ~ ('T00:00:00' if allday else ''))) -%}
+        {%- set f = as_local(as_datetime(e.end ~ ('T00:00:00' if allday else ''))) -%}
+        {%- if f > now() -%}{%- set ns.ev = ns.ev + [(s, allday, (e.summary | default('Busy', true)) | trim)] -%}{%- endif -%}
+        {%- endfor -%}{%- endfor -%}
+        {%- for s, allday, t in (ns.ev | unique | sort)[:3] -%}
+        {%- set d = (s.date() - now().date()).days -%}
+        {%- set day = 'Today' if d <= 0 else s.strftime('%a') if d < 7 else s.strftime('%-d %b') -%}
+        {%- set ns.out = ns.out + [[day if allday else day ~ ' ' ~ s.strftime('%H:%M'), t if t | length <= 26 else (t[:25] | trim) ~ '…']] -%}
+        {%- endfor -%}{{ ns.out }}
+  - repeat:
+      count: 3
+      sequence:
+        - action: input_text.set_value
+          target:
+            entity_id: "input_text.upcoming_{{ repeat.index }}_when"
+          data:
+            value: "{{ up[repeat.index - 1][0] if up | count >= repeat.index else '' }}"
+        - action: input_text.set_value
+          target:
+            entity_id: "input_text.upcoming_{{ repeat.index }}_title"
+          data:
+            value: "{{ up[repeat.index - 1][1] if up | count >= repeat.index else '' }}"

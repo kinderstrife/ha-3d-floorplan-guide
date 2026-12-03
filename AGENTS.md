@@ -9,6 +9,7 @@ positions, and a script turns those into a Home Assistant dashboard. See [README
 - `example/render.py`: runs inside Blender; writes `home.png` and `pins.json`
 - `example/config.json`: dummy entities, names and preview readings
 - `example/dashboard.py`: preview by default, `--deploy` to Home Assistant
+- `example/apple.json`, `apple/`: optional iPhone/Mac app; `make.py` assembles an Xcode project in `out/apple/`
 - `docs/`: lessons and the privacy checklist
 - `my-home/`, `out/`, `backups/`: gitignored; someone's real home may live here
 
@@ -35,6 +36,12 @@ positions, and a script turns those into a Home Assistant dashboard. See [README
   `websocket-client` for `--deploy`.
 - The same camera must produce the image and the pins. Don't hand-tune pin positions.
 - Say what was tested and what wasn't. Don't claim a real Home Assistant test that didn't happen.
+
+## Apple app
+
+- It stays read-only and has no analytics or third-party code. Tokens go in the Keychain, never in source, arguments or logs.
+- Keep signing teams, real bundle IDs, hosts and wallpapers out of tracked files. Don't use the Home Assistant logo in the icon.
+- Don't sign, install or register anything with Apple unless the person asks.
 
 ## Check before committing
 

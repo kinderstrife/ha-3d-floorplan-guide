@@ -43,3 +43,16 @@ On a Raspberry Pi with 1 GB of memory or less:
 - Refuse to save if it changed since you last looked. People edit dashboards while you work.
 - Check the address. Two machines on a network can both be called `homeassistant`, and you don't want to send
   your token to the wrong one.
+
+## iPhone and Mac
+
+- **Clear is all or nothing.** iOS applies its Clear style to every icon and widget, and a widget can't choose it for itself.
+  A Mac app's own window can be truly transparent, which suits changing wallpapers better than a widget.
+- **Glass tints everything.** In Clear or Tinted, colours become white: mark the picture `.widgetAccentedRenderingMode(.fullColor)`
+  and show on/off by shape (ringed dot or open ring), not colour. Give the widget a removable `containerBackground`.
+- **Don't draw a rim.** The system already adds one.
+- **White text on an unknown wallpaper** needs weight and a soft shadow. It's still weakest on pale ones.
+- **Signed builds only share a Keychain** when app and widget have the same team and access group. Unsigned builds prove
+  compilation, not token storage.
+- **First launch on an iPhone fails** until the certificate is trusted on the phone. That isn't a broken build.
+- **Widgets refresh when the system decides.** Show the time of the last reading when it's stale.

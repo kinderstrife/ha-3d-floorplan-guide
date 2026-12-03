@@ -1,0 +1,19 @@
+{
+  "_comment": "Dummy entities and names. Copy to my-home/ and change them there. events and chips may be empty; chips beyond two are ignored.",
+  "name": "Home Status",
+  "bundle_id": "com.example.homestatus",
+  "ha_host": "homeassistant.local",
+  "dashboard": "/floorplan-3d",
+  "room": "Bedroom",
+  "temperature": "sensor.bedroom_temperature",
+  "humidity": "sensor.bedroom_humidity",
+  "home": "zone.home",
+  "weather": "weather.home",
+  "chips": [{"name": "Dusty", "entity": "vacuum.dusty"}, {"name": "TV", "entity": "media_player.living_room_tv"}],
+  "events": [
+    {"when": "input_text.upcoming_1_when", "title": "input_text.upcoming_1_title"},
+    {"when": "input_text.upcoming_2_when", "title": "input_text.upcoming_2_title"},
+    {"when": "input_text.upcoming_3_when", "title": "input_text.upcoming_3_title"}
+  ],
+  "pins": {"TV": "media_player.living_room_tv", "VACUUM": "vacuum.dusty", "STUDY_LIGHT": "light.study", "BEDROOM_SENSOR": "sensor.bedroom_temperature"}
+}
