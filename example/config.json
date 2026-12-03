@@ -1,0 +1,37 @@
+{
+  "_comment": "Dummy entities and names. Change them to yours in a private copy (my-home/ is gitignored).",
+  "dashboard": "floorplan-3d",
+  "people": [
+    {"entity": "person.robin", "name": "Robin", "icon": "mdi:flower"},
+    {"entity": "person.sam", "name": "Sam", "icon": "mdi:guitar-acoustic"},
+    {"entity": "person.jo", "name": "Jo", "icon": "mdi:account"}
+  ],
+  "weather": "weather.home",
+  "clock": true,
+  "panels": [
+    {"title": "Devices", "x": 1226, "y": 150, "w": 330, "rows": [
+      {"entity": "light.living_room_lamp", "name": "Lamp", "icon": "mdi:lightbulb", "tap": "toggle"},
+      {"entity": "media_player.living_room_tv", "name": "TV", "icon": "mdi:television"},
+      {"entity": "vacuum.dusty", "name": "Dusty", "icon": "mdi:robot-vacuum"},
+      {"entity": "light.study", "name": "Study light", "icon": "mdi:lightbulb", "tap": "toggle"}]},
+    {"title": "Robin's bedroom", "x": 44, "y": 560, "w": 290, "rows": [
+      {"entity": "sensor.bedroom_temperature", "name": "Temperature", "icon": "mdi:thermometer"},
+      {"entity": "sensor.bedroom_humidity", "name": "Humidity", "icon": "mdi:water-percent"}]},
+    {"title": "Lists", "x": 44, "y": 722, "w": 290, "rows": [
+      {"entity": "todo.shopping_list", "name": "Shopping", "icon": "mdi:cart"},
+      {"entity": "todo.chores", "name": "Chores", "icon": "mdi:clipboard-list"}]}
+  ],
+  "pins": {
+    "TV": {"entity": "media_player.living_room_tv", "name": "TV", "icon": "mdi:television"},
+    "VACUUM": {"entity": "vacuum.dusty", "name": "Dusty", "icon": "mdi:robot-vacuum"},
+    "STUDY_LIGHT": {"entity": "light.study", "name": "Study light", "icon": "mdi:lightbulb", "tap": "toggle"},
+    "BEDROOM_SENSOR": {"entity": "sensor.bedroom_temperature", "name": "Temperature", "icon": "mdi:thermometer"}
+  },
+  "demo_states": {
+    "zone.home": "2", "person.robin": "home", "person.sam": "home", "person.jo": "not_home",
+    "weather.home": "partlycloudy", "weather.home#temperature": "12", "weather.home#humidity": "61",
+    "sensor.time": "19:30", "sensor.date": "2030-01-01",
+    "light.living_room_lamp": "on", "media_player.living_room_tv": "off", "vacuum.dusty": "docked", "light.study": "off",
+    "sensor.bedroom_temperature": "19.5 °C", "sensor.bedroom_humidity": "48 %", "todo.shopping_list": "3", "todo.chores": "1"
+  }
+}

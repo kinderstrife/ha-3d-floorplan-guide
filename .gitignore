@@ -1,0 +1,9 @@
+# your real home stays out of git
+/my-home/
+/out/
+backups/
+.env
+*.blend
+*.blend1
+__pycache__/
+.DS_Store
